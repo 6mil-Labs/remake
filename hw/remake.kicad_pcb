@@ -40218,14 +40218,23 @@
 			)
 		)
 	)
+	(gr_text "+"
+		(at 194.564 88.646 0)
+		(layer "F.SilkS")
+		(uuid "bce2e6b7-2860-4935-84ea-941715210f1a")
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+		)
+	)
 	(gr_text "OFF"
 		(at 196.171832 102.444998 0)
 		(layer "F.SilkS")
 		(uuid "97027903-7dac-4710-ab63-4d14dca16561")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
 			)
 		)
 	)
@@ -40235,19 +40244,37 @@
 		(uuid "783dd658-62b4-4cf3-b662-712d91fbd600")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
+			)
+		)
+	)
+	(gr_text "-"
+		(at 201.93 88.646 0)
+		(layer "F.SilkS")
+		(uuid "cd88f555-7b4e-4f31-93be-fe702cbd700f")
+		(effects
+			(font
+				(size 0.889 0.889)
 			)
 		)
 	)
 	(gr_text "POWER"
-		(at 195.5 98.199998 90)
+		(at 196.262 98.199998 90)
 		(layer "F.SilkS")
 		(uuid "8929d829-773b-48d7-b0c2-e2dddeaf2007")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
+			)
+		)
+	)
+	(gr_text "RESET"
+		(at 197.346832 106.599998 90)
+		(layer "F.SilkS")
+		(uuid "7e66b2ba-49c7-48aa-b94e-f17d49bf8157")
+		(effects
+			(font
+				(size 0.889 0.889)
 			)
 		)
 	)
@@ -40293,43 +40320,10 @@
 			)
 		)
 	)
-	(gr_text "+"
-		(at 195.316832 93.119998 0)
-		(layer "F.SilkS")
-		(uuid "bce2e6b7-2860-4935-84ea-941715210f1a")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-		)
-	)
 	(gr_text "BAT"
 		(at 198.12 78.74 0)
 		(layer "F.SilkS" knockout)
 		(uuid "9f02ee63-49aa-4cd5-8034-82a8d6f028c3")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-		)
-	)
-	(gr_text "-"
-		(at 201.666832 93.119998 0)
-		(layer "F.SilkS")
-		(uuid "cd88f555-7b4e-4f31-93be-fe702cbd700f")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-		)
-	)
-	(gr_text "RESET"
-		(at 197.346832 106.599998 90)
-		(layer "F.SilkS")
-		(uuid "7e66b2ba-49c7-48aa-b94e-f17d49bf8157")
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -40768,14 +40762,24 @@
 			(justify mirror)
 		)
 	)
+	(gr_text "-"
+		(at 194.564 88.646 0)
+		(layer "B.SilkS")
+		(uuid "131942b3-fd3c-4a89-8135-d82172f59355")
+		(effects
+			(font
+				(size 0.889 0.889)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "OFF"
 		(at 196.171832 94.189998 0)
 		(layer "B.SilkS")
 		(uuid "acd96c18-9851-4a3a-a09a-8599ea4b901e")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
 			)
 			(justify mirror)
 		)
@@ -40786,20 +40790,40 @@
 		(uuid "b2d08a63-7291-480a-b417-974f01062005")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 201.93 88.646 0)
+		(layer "B.SilkS")
+		(uuid "89fa13d0-0d90-4556-a0b8-3b8b8911827c")
+		(effects
+			(font
+				(size 0.889 0.889)
 			)
 			(justify mirror)
 		)
 	)
 	(gr_text "POWER"
-		(at 195.5 98.199998 90)
+		(at 196.262 98.199998 90)
 		(layer "B.SilkS")
 		(uuid "f1ebacd1-319c-4150-8e5a-126014264da2")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 0.889 0.889)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RESET"
+		(at 197.346832 106.599998 90)
+		(layer "B.SilkS")
+		(uuid "788de17b-48ac-4e4e-b7bb-f06054ca6121")
+		(effects
+			(font
+				(size 0.889 0.889)
 			)
 			(justify mirror)
 		)
@@ -40850,46 +40874,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "-"
-		(at 195.316832 93.119998 0)
-		(layer "B.SilkS")
-		(uuid "131942b3-fd3c-4a89-8135-d82172f59355")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-			(justify mirror)
-		)
-	)
 	(gr_text "BAT"
 		(at 198.12 78.74 0)
 		(layer "B.SilkS" knockout)
 		(uuid "9fe2a71c-b783-487a-8de6-5b072c36c58e")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "+"
-		(at 201.666832 93.119998 0)
-		(layer "B.SilkS")
-		(uuid "89fa13d0-0d90-4556-a0b8-3b8b8911827c")
-		(effects
-			(font
-				(size 1.2 1.2)
-				(thickness 0.2)
-			)
-			(justify mirror)
-		)
-	)
-	(gr_text "RESET"
-		(at 197.346832 106.599998 90)
-		(layer "B.SilkS")
-		(uuid "788de17b-48ac-4e4e-b7bb-f06054ca6121")
 		(effects
 			(font
 				(size 1.2 1.2)
@@ -45195,6 +45183,15 @@
 		(uuid "582e07ba-348f-43e5-9542-2587a2f07a6d")
 	)
 	(via
+		(at 197.104 98.552)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "5c9c2cb0-2896-49c9-8813-217baa3e00fa")
+	)
+	(via
 		(at 187.95 76.499998)
 		(size 0.6)
 		(drill 0.3)
@@ -45202,6 +45199,15 @@
 		(free yes)
 		(net "GND")
 		(uuid "6842fb98-dad9-410b-9a00-bc175fc9bb17")
+	)
+	(via
+		(at 197.104 99.568)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "70224a95-1300-43f0-a201-ef613d533169")
 	)
 	(via
 		(at 184.7 108.499998)
@@ -45220,6 +45226,33 @@
 		(free yes)
 		(net "GND")
 		(uuid "7b3c6d73-04da-4ea9-8333-c35d8d895064")
+	)
+	(via
+		(at 198.374 90.932)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "8647df32-cb45-4523-a063-554729ecbea5")
+	)
+	(via
+		(at 198.374 89.916)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "88a1ac3e-2294-4cea-858e-20582a547fc0")
+	)
+	(via
+		(at 198.12 103.124)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "8fae044b-d6fb-4f53-8fa6-5a93376ff35c")
 	)
 	(via
 		(at 200.7 91.249998)
@@ -45274,6 +45307,24 @@
 		(free yes)
 		(net "GND")
 		(uuid "a11dc19f-1cc1-4c9d-88e3-5f47cd45a744")
+	)
+	(via
+		(at 198.374 94.996)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "aab880cd-28a5-4742-a031-b83a43750e25")
+	)
+	(via
+		(at 198.374 92.202)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "abc7bc9d-f2b1-4a6a-8b56-03272aee0888")
 	)
 	(via
 		(at 166.116 102.362)
@@ -45378,6 +45429,15 @@
 		(free yes)
 		(net "GND")
 		(uuid "db615054-bea6-44f1-898e-6ee62c31c746")
+	)
+	(via
+		(at 200.66 101.854)
+		(size 0.6)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(free yes)
+		(net "GND")
+		(uuid "e0b91c90-64fc-42e7-935a-e238b1c2e742")
 	)
 	(via
 		(at 132.45 65.999998)
