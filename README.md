@@ -108,6 +108,25 @@ python3 -m unittest discover -s tests -v
 
 ## Draft releases
 
+For a local production-file bundle, use the same build entry point as release CI:
+
+```sh
+make production
+# A separate one-off build (the output directory must not already exist):
+make production OUTPUT=build/one-off
+```
+
+This requires Git with tags/history, Make, KiCad CLI and its `pcbnew` Python
+module, and FreeCAD's Python modules. The Makefile defaults `PYTHONPATH` to
+`/usr/lib/freecad/lib`; override it for other installations. See the
+[manufacturing guide](docs/manufacturing.md#local-production-builds) for other
+FreeCAD installations and build options.
+
+The revision is `git describe --tags --dirty` with only its initial `v` removed:
+an exact `v0.3` tag produces `REV 0.3`, while a modified one-off checkout can
+produce `REV 0.3-10-g50687e0530bb-dirty`. Checks and exports use a stamped temporary
+project; the editable sources and label placement are never rewritten.
+
 Pushing a tag runs the same required CI on that exact commit. Only after CI
 and fabrication packaging succeed does the workflow create a **draft** GitHub
 Release containing one-design JLCPCB fabrication ZIP, a schematic PDF,

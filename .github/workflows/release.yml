@@ -23,42 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
-      - name: Create report directory
-        run: mkdir -p build/kicad
-
-      # Refill and SAVE this checkout: the export action reloads it in a new process.
-      - name: Check and refill the board before export
-        run: |
-          docker run --rm \
-            --user "$(id -u):$(id -g)" \
-            --env HOME=/tmp/kicad-home \
-            --volume "$PWD:/workspace" --workdir /workspace \
-            kicad/kicad:10.0 \
-            kicad-cli pcb drc --refill-zones --save-board --schematic-parity \
-              --exit-code-violations --output build/kicad/release-drc.rpt \
-              hw/remake.kicad_pcb
-
-      # actions-for-kicad v2-k10.0, including separate PTH/NPTH drill exports.
-      - name: Export Gerbers and split Excellon drills
-        uses: actions-for-kicad/kicad-actions@c37445cbb65e1b9042d108bf0a257ead1ef80393
         with:
-          project_file_name: hw/remake.kicad_pro
-          pcb_file_name: hw/remake.kicad_pcb
-          pcb_output_layers: F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts,F.Paste,B.Paste
-          pcb_output_gerbers_and_drill: true
-          pcb_output_gerbers_and_drill_folder_name: build/jlcpcb
-          pcb_output_drill_format: excellon
-          pcb_output_drill_split: true
-
-      - name: Export schematic and assembly previews
-        run: |
-          docker run --rm \
-            --user "$(id -u):$(id -g)" \
-            --env HOME=/tmp/kicad-home \
-            --volume "$PWD:/workspace" --workdir /workspace \
-            kicad/kicad:10.0 \
-            python3 scripts/export-release.py build/release
+          fetch-depth: 0
 
       - name: Include checked case body exports
         uses: actions/download-artifact@v8
@@ -66,22 +32,15 @@ jobs:
           name: case-steps
           path: build/cases
 
-      # PCB v0.3 uses the Case v1.0 outline. Case revision numbers are separate.
-      - name: Select Case v1.0 for this PCB revision
+      # Same checked/stamped build as local make production. Case CI already
+      # validated and round-tripped the solids; select only compatible Case v1.0.
+      - name: Build revision-stamped production files
         run: |
-          cp build/cases/case-v1.0-left.step build/cases/case-v1.0-right.step build/release/
-
-      # ONE bare-PCB Gerber/drill set only. Left/right previews stay outside this ZIP.
-      - name: Validate exports and create fabrication ZIP
-        run: python3 scripts/package-jlcpcb.py build/jlcpcb build/release/remake-jlcpcb.zip
-
-      - name: Create checksums
-        working-directory: build/release
-        run: |
-          sha256sum remake-jlcpcb.zip remake-schematic.pdf \
-            remake-left.png remake-right.png remake-left.step remake-right.step \
-            remake-model-coverage.json \
-            case-v1.0-left.step case-v1.0-right.step > SHA256SUMS
+          make production REQUIRE_CLEAN=1 CASE_EXPORT_DIR=build/cases \
+            PYTHON="docker run --rm --user $(id -u):$(id -g) \
+              --env HOME=/tmp/kicad-home \
+              --volume $PWD:/workspace --workdir /workspace \
+              kicad/kicad:10.0 python3"
 
       - name: Save release assets
         uses: actions/upload-artifact@v7
@@ -100,12 +59,12 @@ jobs:
             build/release/SHA256SUMS
           if-no-files-found: error
 
-      - name: Save export DRC report
+      - name: Save export check reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: release-export-drc
-          path: build/kicad/release-drc.rpt
+          path: build/kicad/release-*.rpt
           if-no-files-found: warn
 
   draft:

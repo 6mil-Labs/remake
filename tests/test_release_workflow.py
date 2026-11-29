@@ -14,6 +14,24 @@ ROOT = Path(__file__).resolve().parents[1]
 CASE_FILES = ['case-v1.0-left.step', 'case-v1.0-right.step']
 
 
+def production_builder():
+    spec = importlib.util.spec_from_file_location('production_builder', ROOT / 'scripts/build-production.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def create_checksums(folder):
+    # Exercise the shared production bundler used by Make and release CI.
+    cases = folder.parent / 'checked-cases'
+    cases.mkdir()
+    for name in CASE_FILES:
+        path = folder / name
+        (cases / name).write_bytes(b'ISO-10303-21;\n' + path.read_bytes())
+        path.unlink()
+    production_builder().finish_bundle(folder, cases)
+
+
 def run_step(name):
     """Read a literal run block without requiring a YAML dependency in CI."""
     lines = (ROOT / '.github/workflows/release.yml').read_text().splitlines()
@@ -121,19 +139,6 @@ class DraftCreationTests(unittest.TestCase):
         for name in ['case-v0.2-left.step', 'case-v0.2-right.step']:
             self.assertNotIn('build/release/' + name, args)
 
-    def test_release_selects_case_1_0_without_including_case_0_2(self):
-        cases = self.root / 'build/cases'
-        cases.mkdir()
-        for name in [*CASE_FILES, 'case-v0.2-left.step', 'case-v0.2-right.step']:
-            (cases / name).write_text('geometry ' + name)
-        result = subprocess.run(['bash', '-ec', run_step('Select Case v1.0 for this PCB revision')],
-                                cwd=self.root, capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        folder = self.root / 'build/release'
-        self.assertEqual({p.name for p in folder.iterdir()}, set(CASE_FILES))
-        for name in CASE_FILES:
-            self.assertEqual((folder / name).read_bytes(), (cases / name).read_bytes())
-
     def test_checksum_gate_detects_tampering_in_non_fabrication_assets(self):
         assets = ['remake-jlcpcb.zip', 'remake-schematic.pdf', 'remake-left.png',
                   'remake-right.png', 'remake-left.step', 'remake-right.step',
@@ -141,9 +146,7 @@ class DraftCreationTests(unittest.TestCase):
         folder = self.root / 'build/release'
         for name in assets:
             (folder / name).write_text('fixture ' + name)
-        created = subprocess.run(['bash', '-ec', run_step('Create checksums')], cwd=folder,
-                                 capture_output=True, text=True)
-        self.assertEqual(created.returncode, 0, created.stderr)
+        create_checksums(folder)
         lines = (folder / 'SHA256SUMS').read_text().splitlines()
         self.assertEqual({line.split(maxsplit=1)[1] for line in lines}, set(assets))
         (folder / 'remake-right.step').write_text('tampered geometry')
@@ -157,9 +160,7 @@ class DraftCreationTests(unittest.TestCase):
                      'remake-right.png', 'remake-left.step', 'remake-right.step',
                      'remake-model-coverage.json', *CASE_FILES]:
             (folder / name).write_text('fixture ' + name)
-        result = subprocess.run(['bash', '-ec', run_step('Create checksums')], cwd=folder,
-                                capture_output=True, text=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        create_checksums(folder)
         manifest = folder / 'SHA256SUMS'
         manifest.write_text(''.join(line for line in manifest.read_text().splitlines(True)
                                     if 'remake-right.step' not in line))
@@ -174,9 +175,7 @@ class DraftCreationTests(unittest.TestCase):
                   'remake-model-coverage.json', *CASE_FILES]
         for name in assets:
             (folder / name).write_text('fixture ' + name)
-        created = subprocess.run(['bash', '-ec', run_step('Create checksums')], cwd=folder,
-                                 capture_output=True, text=True)
-        self.assertEqual(created.returncode, 0, created.stderr)
+        create_checksums(folder)
         lines = (folder / 'SHA256SUMS').read_text().splitlines()
         self.assertEqual({line.split(maxsplit=1)[1] for line in lines}, set(assets))
         checked = subprocess.run(['bash', '-ec', run_step('Verify downloaded release checksums')],
@@ -253,21 +252,7 @@ class RefilledCopperHandoffTests(unittest.TestCase):
             )
             initial = pcbnew.LoadBoard(str(board_path))
             self.assertTrue(list(initial.Zones())[0].GetFilledPolysList(pcbnew.F_Cu).IsEmpty())
-            # Docker is not installed locally. Translate only the container boundary
-            # to native execution of the same real kicad-cli and all its arguments.
-            docker = root / 'docker'
-            docker.write_text(
-                '#!/usr/bin/env python3\nimport subprocess,sys\n'
-                'start=sys.argv.index("kicad/kicad:10.0")+1\n'
-                'sys.exit(subprocess.run(sys.argv[start:]).returncode)\n'
-            )
-            docker.chmod(0o755)
-            env = os.environ | {'PATH': str(root) + os.pathsep + os.environ['PATH']}
-            result = subprocess.run(
-                ['bash', '-e', '-o', 'pipefail', '-c', run_step('Check and refill the board before export')],
-                cwd=root, env=env, capture_output=True, text=True, check=False,
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            production_builder().check_project(root, root / 'build/kicad')
             reloaded = pcbnew.LoadBoard(str(board_path))
             self.assertFalse(list(reloaded.Zones())[0].GetFilledPolysList(pcbnew.F_Cu).IsEmpty())
             exported = subprocess.run(

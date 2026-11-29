@@ -188,9 +188,11 @@ def export(root: Path, output: Path) -> None:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path, help='New output directory (must not exist)')
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1],
+                        help='Project root, including hw/ and cad/components/ (default: repository)')
     args = parser.parse_args()
     try:
-        export(Path(__file__).resolve().parents[1], args.output)
+        export(args.root, args.output)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'Release export failed: {error}\n')
     print(f'Created schematic, assembly PNG/STEP and model coverage in {args.output}')

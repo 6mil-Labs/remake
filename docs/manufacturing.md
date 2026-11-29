@@ -39,8 +39,62 @@ Use Protel Gerber extensions, X2 metadata, millimetres, 4.6 Gerber coordinates
 and absolute-origin decimal Excellon drills. Paste is included for stencils;
 this is not a PCB-assembly package with a BOM and placement file.
 
-Generate the design previews, then package an already-generated Gerber directory
-from the repository root:
+### Local production builds
+
+From the repository root, generate the complete production-file bundle with:
+
+```sh
+make production
+# Keep an independent one-off build:
+make production OUTPUT=build/one-off
+# Print the revision without building:
+make revision
+```
+
+`OUTPUT` defaults to `build/release` and must not already exist. The build derives
+`REVISION` once from `git describe --tags --dirty`, removing only an initial `v`.
+Missing Git tags/history are fatal rather than silently using the project's
+stored revision. Git's `-dirty` suffix covers tracked changes, not untracked
+files; commit new design dependencies for reproducible builds. Release CI fetches
+full history/tags and uses `REQUIRE_CLEAN=1`, rejecting tracked and untracked changes.
+
+The build stages the KiCad project, local libraries and approved component
+models. It stamps the project text variable and PCB property, runs gated ERC
+and refilled/saved DRC with schematic parity, and exports that same checked PCB.
+It preserves the source label positions and font sizes; an overlong revision
+that clips the silkscreen fails DRC rather than being truncated or shrunk.
+It then creates the one-design fabrication ZIP, schematic PDF, left/right
+assembly PNG/STEP previews, coverage notes, compatible Case v1.0 body STEP files
+and `SHA256SUMS`. Case revision numbers remain independent of PCB revisions.
+
+Git, Make, KiCad CLI/`pcbnew` and FreeCAD Python modules must be available.
+The Makefile defaults `PYTHONPATH` to `/usr/lib/freecad/lib` and exports it to
+build commands, so a system FreeCAD installation on this machine needs only:
+
+```sh
+make production
+```
+
+An existing environment value or Make command-line assignment overrides that
+default. For the extracted official AppImage:
+
+```sh
+PYTHONPATH=/path/to/squashfs-root/usr/lib make production \
+  FREECAD_PYTHON="/path/to/squashfs-root/AppRun python"
+```
+
+`PYTHON` selects the Python command with KiCad's `pcbnew` module;
+`FREECAD_PYTHON` selects the separate FreeCAD-capable Python command. Release CI
+uses the same Make target, supplying already validated and round-tripped case
+artifacts with `CASE_EXPORT_DIR=build/cases`. Only compatible Case v1.0 files
+are included. For local builds, omit that option to export and validate cases
+from the current CAD sources. Reports remain in `OUTPUT`'s sibling `kicad/`
+directory, even on a failed check; no partial final bundle is published and
+neither KiCad nor FreeCAD sources are saved.
+
+### Individual export helpers
+
+To generate only design previews and package an already-generated Gerber directory:
 
 ```sh
 python3 scripts/export-release.py build/release

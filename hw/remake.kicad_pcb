@@ -40289,20 +40289,20 @@
 			)
 		)
 	)
-	(gr_text "REV ${REVISION}"
-		(at 88.646 118.364 0)
+	(gr_text "(c) 2026 Felipe Balbi"
+		(at 94.488 118.11 0)
 		(layer "F.SilkS")
-		(uuid "fccf5be7-3cd9-4dd6-98d8-ebb93a4c8a80")
+		(uuid "e64b7a4f-25bd-4259-af6a-5574bf82d994")
 		(effects
 			(font
 				(size 1.143 1.143)
 			)
 		)
 	)
-	(gr_text "(c) 2026 Felipe Balbi"
-		(at 83.312 106.68 90)
+	(gr_text "REV ${REVISION}"
+		(at 83.312 92.361769 90)
 		(layer "F.SilkS")
-		(uuid "e64b7a4f-25bd-4259-af6a-5574bf82d994")
+		(uuid "fccf5be7-3cd9-4dd6-98d8-ebb93a4c8a80")
 		(effects
 			(font
 				(size 1.143 1.143)
@@ -40840,10 +40840,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "REV ${REVISION}"
-		(at 88.646 118.364 0)
+	(gr_text "(c) 2026 Felipe Balbi"
+		(at 94.488 118.11 0)
 		(layer "B.SilkS")
-		(uuid "62b91071-a007-4467-86b7-184874a05e31")
+		(uuid "252ed5bf-637f-423e-86d7-ec1deb84d716")
 		(effects
 			(font
 				(size 1.143 1.143)
@@ -40851,10 +40851,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "(c) 2026 Felipe Balbi"
-		(at 83.312 106.68 90)
+	(gr_text "REV ${REVISION}"
+		(at 83.312 92.361769 90)
 		(layer "B.SilkS")
-		(uuid "252ed5bf-637f-423e-86d7-ec1deb84d716")
+		(uuid "62b91071-a007-4467-86b7-184874a05e31")
 		(effects
 			(font
 				(size 1.143 1.143)
