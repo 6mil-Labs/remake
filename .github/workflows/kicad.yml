@@ -97,11 +97,19 @@ jobs:
       - name: Test tooling and board geometry with real KiCad
         if: matrix.check == 'drc'
         run: |
+          # The upstream runtime image omits make, which the production test uses.
+          docker build --tag remake-kicad-tests - <<'DOCKERFILE'
+          FROM kicad/kicad:10.0
+          USER root
+          RUN apt-get update && apt-get install -y --no-install-recommends make \
+              && rm -rf /var/lib/apt/lists/*
+          USER kicad
+          DOCKERFILE
           docker run --rm \
             --user "$(id -u):$(id -g)" \
             --env HOME=/tmp/kicad-home \
             --volume "$PWD:/workspace" --workdir /workspace \
-            kicad/kicad:10.0 bash -ec '
+            remake-kicad-tests bash -ec '
               python3 -c "import pcbnew"
               python3 -m unittest discover -s tests -v
             '
