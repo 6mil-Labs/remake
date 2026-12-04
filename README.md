@@ -144,6 +144,10 @@ contents, validation limits and retry behavior.
 
 ## OSHWA certification
 
+<a href="https://certification.oshwa.org/us002880.html">
+  <img src="docs/assets/certification-mark-US002880-stacked.svg" alt="OSHWA certified open-source hardware — US002880" width="220">
+</a>
+
 REMAKE **version 0.3 is OSHWA-certified**, UID
 **[US002880](https://certification.oshwa.org/us002880.html)**, approved on
 **December 4, 2026**. OSHWA certification recognizes open-source hardware

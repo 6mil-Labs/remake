@@ -6,6 +6,14 @@ schematic and both PCB silkscreen copies use this assigned UID. Certification
 does not replace electrical-safety, physical-fit, RF or fabrication validation;
 see the [revision validation status](../README.md#revision-validation-status).
 
+## README artwork
+
+The README displays [`certification-mark-US002880-stacked.svg`](assets/certification-mark-US002880-stacked.svg),
+the supplied stacked certification mark for `US002880`. The SVG is preserved
+unmodified, including its embedded font, and links to the public certification
+record. It is subject to the same OSHWA mark-usage and licence terms listed below,
+not the project's documentation licence.
+
 ## Imported library
 
 - Source: <https://github.com/oshwa/certification-mark>
