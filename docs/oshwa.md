@@ -1,4 +1,26 @@
-# OSHWA certification submission
+# OSHWA certification and submission
+
+## Approved certification
+
+REMAKE **version 0.3** is OSHWA-certified as
+**[US002880](https://certification.oshwa.org/us002880.html)**, with certification
+date **December 4, 2026**. The public record links to the
+[v0.3 release](https://github.com/6mil-Labs/remake/releases/tag/v0.3) and lists
+hardware under CERN-OHL-S-2.0, software under MIT, and documentation under
+CC-BY-SA-4.0. Third-party components retain their own licences and notices.
+
+The schematic and both PCB silkscreen faces carry `US002880`; see the
+[artwork guide](oshwa-artwork.md) for library provenance and mark usage.
+OSHWA certification is not electrical-safety, physical-fit, RF or fabrication
+approval. The [revision validation requirements](../README.md#revision-validation-status)
+remain in effect.
+
+## Submission tooling reference
+
+The workflow below is retained for reference and any future application.
+**Do not resubmit REMAKE 0.3 to obtain this existing certification.** The
+example JSON is an uncompleted template, not the approved application or a
+record of the maintainer's legal declarations.
 
 `scripts/submit-oshwa.py` uses Python's standard library. No browser login or
 password is needed, but authenticated API calls require a Bearer token.
@@ -84,6 +106,7 @@ JSON. It never follows redirects or automatically retries. On a timeout or
 ambiguous response, check your application with OSHWA before retrying: repeating
 a POST might create a duplicate. Signup has the same no-retry behavior.
 
-An accepted submission is **not approval or permission to use the certification
-mark**. Wait for OSHWA's approval/UID before adding it to the PCB. The script
-does not publish releases, modify hardware, or add a logo.
+For any future application, an accepted submission is **not approval or
+permission to use the certification mark**. Wait for OSHWA's approval/UID before
+using a new certification mark; REMAKE 0.3's existing approval is recorded above.
+The script does not publish releases, modify hardware, or add a logo.

@@ -144,15 +144,22 @@ contents, validation limits and retry behavior.
 
 ## OSHWA certification
 
-REMAKE is **not yet OSHWA-certified**. Open-source licensing, passing CI, and
-the generic open-hardware gear logo are not the OSHWA certification mark.
+REMAKE **version 0.3 is OSHWA-certified**, UID
+**[US002880](https://certification.oshwa.org/us002880.html)**, approved on
+**December 4, 2026**. OSHWA certification recognizes open-source hardware
+compliance; it is not electrical-safety, physical-fit, RF or fabrication approval.
+The revision validation requirements above still apply.
 
-The [submission guide](docs/oshwa.md) documents the standard-library Python
-helper, API-token signup, and editable application template. Preview is offline
-by default; submitting requires explicit legal declarations and `--submit`.
-Point an application at the public source/release version being certified, not
-an unpublished future v1.0. Wait for OSHWA approval and a UID before using the
-certification mark on a PCB.
+The schematic and both PCB silkscreen faces carry the assigned UID. See the
+[artwork guide](docs/oshwa-artwork.md) for mark provenance, editable placements
+and usage terms. The generic open-hardware gear is separate from the OSHWA
+certification mark.
+
+The [certification and submission guide](docs/oshwa.md) records the approval and
+retains the standard-library Python helper's API-token signup and application
+workflow for reference. Preview is offline by default; submitting requires
+explicit legal declarations and `--submit`. The example is not the approved
+application, and REMAKE 0.3 does not need to be submitted again.
 
 ## Contributing and licensing
 
