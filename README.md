@@ -16,9 +16,14 @@ them in opposite orientations. No panelization or mouse bites are required.
 |---|---|
 | REV 0.1 | Fully validated |
 | REV 0.2 | Fully validated |
-| [REV 0.3](https://github.com/6mil-Labs/remake/releases/tag/v0.3) | Current prerelease; physical validation remains required |
+| [REV 0.3](https://github.com/6mil-Labs/remake/releases/tag/v0.3) / [REV 0.3.1](https://github.com/6mil-Labs/remake/releases/tag/v0.3.1) | Shared physical validation remains required; v0.3.1 is the current prerelease |
 
-> **REV 0.3 is prototype hardware, not production-fit or safety certification.** The current design has
+REV 0.3 and REV 0.3.1 have no intended hardware functional differences, so
+physical validation of either revision validates both. REV 0.3.1 adds
+certification markings, silkscreen refinements and minor ground-stitching
+adjustments; these do not require a separate functional validation cycle.
+
+> **REV 0.3 and REV 0.3.1 are prototype hardware, not production-fit or safety certification.** The current design has
 > **18 keys per half / 36 total.** Routing is complete, ground pours are filled,
 > and the outline is closed with straight runs and circular fillets, with at least
 > **3.5 mm nominal switch-body margin** around the key matrix. SW17's
